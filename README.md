@@ -10,26 +10,32 @@ Official lightweight reference implementation and ecosystem index for **Dual-Cli
 
 In standard Proximal Policy Optimization (PPO-Clip), the clipped surrogate objective is:
 
-$$L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\Big(r_t(\theta)\hat{A}_t,\; \operatorname{clip}\big(r_t(\theta),\, 1-\epsilon_{\text{low}},\, 1+\epsilon_{\text{high}}\big)\hat{A}_t\Big) \right]$$
+```math
+L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\Big(r_t(\theta)\hat{A}_t,\; \mathrm{clip}\big(r_t(\theta),\, 1-\epsilon_{\text{low}},\, 1+\epsilon_{\text{high}}\big)\hat{A}_t\Big) \right]
+```
 
-where $r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}$ is the importance sampling ratio.
+where $`r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}`$ is the importance sampling ratio.
 
-When the advantage is negative ($\hat{A}_t < 0$) and the importance ratio is large ($r_t(\theta) \gg 1 + \epsilon_{\text{high}}$), standard PPO clipping **does not bound the objective**:
+When the advantage is negative ($`\hat{A}_t < 0`$) and the importance ratio is large ($`r_t(\theta) \gg 1 + \epsilon_{\text{high}}`$), standard PPO clipping **does not bound the objective**:
 
-$$\min\big(r_t(\theta)\hat{A}_t,\; (1+\epsilon_{\text{high}})\hat{A}_t\big) = r_t(\theta)\hat{A}_t \longrightarrow -\infty$$
+```math
+\min\big(r_t(\theta)\hat{A}_t,\; (1+\epsilon_{\text{high}})\hat{A}_t\big) = r_t(\theta)\hat{A}_t \longrightarrow -\infty
+```
 
 In large-scale asynchronous, off-policy, or stale-rollout RL—including modern distributed LLM RLVR and GRPO training—this unbounded regime can cause destructive gradient spikes and training instability.
 
-**Dual-Clip PPO** adds a lower bound $c \cdot \hat{A}_t$ (with $c > 1$, typically $c = 3.0$) whenever $\hat{A}_t < 0$, preventing excessively large policy updates while preserving standard PPO behavior elsewhere.
+**Dual-Clip PPO** adds a lower bound $`c \cdot \hat{A}_t`$ (with $`c > 1`$, typically $`c = 3.0`$) whenever $`\hat{A}_t < 0`$, preventing excessively large policy updates while preserving standard PPO behavior elsewhere.
 
 ## Mathematical Formulation
 
-$$L^{\text{Dual-Clip}}(\theta) = \hat{\mathbb{E}}_t \left[ \mathbb{I}(\hat{A}_t \ge 0)\, L^{\text{CLIP}}_t(\theta) + \mathbb{I}(\hat{A}_t < 0)\, \max\big(L^{\text{CLIP}}_t(\theta),\; c\,\hat{A}_t\big) \right]$$
+```math
+L^{\text{Dual-Clip}}(\theta) = \hat{\mathbb{E}}_t \left[ \mathbb{I}(\hat{A}_t \ge 0)\, L^{\text{CLIP}}_t(\theta) + \mathbb{I}(\hat{A}_t < 0)\, \max\big(L^{\text{CLIP}}_t(\theta),\; c\,\hat{A}_t\big) \right]
+```
 
 where:
-- $L^{\text{CLIP}}_t(\theta) = \min\big(r_t(\theta)\hat{A}_t,\; \operatorname{clip}(r_t(\theta), 1-\epsilon_{\text{low}}, 1+\epsilon_{\text{high}})\hat{A}_t\big)$,
-- $c > 1$ is the dual-clip hyperparameter (default $c = 3.0$),
-- $\epsilon_{\text{low}}, \epsilon_{\text{high}} > 0$ support both symmetric PPO ($\epsilon_{\text{low}} = \epsilon_{\text{high}} = \epsilon$) and asymmetric bounds (e.g., Clip-Higher in DAPO/GRPO).
+- $`L^{\text{CLIP}}_t(\theta) = \min\big(r_t(\theta)\hat{A}_t,\; \mathrm{clip}(r_t(\theta), 1-\epsilon_{\text{low}}, 1+\epsilon_{\text{high}})\hat{A}_t\big)`$,
+- $`c > 1`$ is the dual-clip hyperparameter (default $`c = 3.0`$),
+- $`\epsilon_{\text{low}}, \epsilon_{\text{high}} > 0`$ support both symmetric PPO ($`\epsilon_{\text{low}} = \epsilon_{\text{high}} = \epsilon`$) and asymmetric bounds (e.g., Clip-Higher in DAPO/GRPO).
 
 ## Adoption in Modern LLM RL Frameworks
 
