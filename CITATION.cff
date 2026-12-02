@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+title: "Dual-Clip PPO"
+message: "If you use Dual-Clip PPO in your research or software, please cite the AAAI 2020 paper."
+type: software
+authors:
+  - family-names: Ye
+    given-names: Deheng
+repository-code: "https://github.com/YeDeheng/Dual-Clip-PPO"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Mastering Complex Control in MOBA Games with Deep Reinforcement Learning"
+  authors:
+    - family-names: Ye
+      given-names: Deheng
+    - family-names: Liu
+      given-names: Zhao
+    - family-names: Sun
+      given-names: Mingfei
+    - family-names: Shi
+      given-names: Bei
+    - family-names: Zhao
+      given-names: Peilin
+    - family-names: Wu
+      given-names: Hao
+    - family-names: Yu
+      given-names: Hongsheng
+    - family-names: Yang
+      given-names: Shaojie
+    - family-names: Wu
+      given-names: Xipeng
+    - family-names: Guo
+      given-names: Qingwei
+    - family-names: Chen
+      given-names: Qiaobo
+    - family-names: Yin
+      given-names: Yinyuting
+    - family-names: Zhang
+      given-names: Hao
+    - family-names: Shi
+      given-names: Tengfei
+    - family-names: Wang
+      given-names: Liang
+    - family-names: Fu
+      given-names: Qiang
+    - family-names: Yang
+      given-names: Wei
+    - family-names: Huang
+      given-names: Lanxiao
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)"
+  volume: 34
+  issue: 4
+  start: 6672
+  end: 6679
+  year: 2020
+  doi: "10.1609/aaai.v34i04.6144"
+  identifiers:
+    - type: other
+      value: "arXiv:1912.09729"
+      description: "arXiv preprint"
+  url: "https://arxiv.org/abs/1912.09729"
