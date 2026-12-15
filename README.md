@@ -6,11 +6,11 @@
 
 Official lightweight reference implementation and ecosystem index for **Dual-Clip PPO**, introduced in [*Mastering Complex Control in MOBA Games with Deep Reinforcement Learning*](https://arxiv.org/abs/1912.09729) (Ye et al., AAAI 2020).
 
-The original AAAI 2020 system ran on a closed-source MOBA game environment and internal training infrastructure, so its codebase could not be open-sourced at publication time. Today, the negative-advantage lower bound (`c = 3`) is widely reused in open-source LLM RL frameworks such as `veRL` and in GRPO/DAPO pipelines, though its original source and exact formulation are not always easy to trace. This standalone repository was published in 2026 by the original author to provide a minimal PyTorch reference implementation, a cross-framework parameter mapping, and standard citation details.
+Dual-Clip PPO was originally introduced in Ye et al. (AAAI 2020) for large-scale asynchronous MOBA RL, where the original game environment and training stack were proprietary. As its negative-advantage lower bound (`c = 3`) has recently become standard across open-source LLM RL frameworks (such as `veRL`'s `clip_ratio_c`) and GRPO/DAPO pipelines, this repository provides a clean standalone PyTorch reference implementation, a mapping to modern LLM RL codebases, and the canonical citation.
 
 ## Overview
 
-In original Proximal Policy Optimization (PPO-Clip; [Schulman et al., 2017](https://arxiv.org/abs/1707.06347)), the clipped surrogate objective is:
+In standard Proximal Policy Optimization (PPO-Clip; [Schulman et al., 2017](https://arxiv.org/abs/1707.06347)), the clipped surrogate objective is:
 
 ```math
 L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\Big(r_t(\theta)\hat{A}_t,\; \mathrm{clip}\big(r_t(\theta),\, 1-\epsilon_{\text{low}},\, 1+\epsilon_{\text{high}}\big)\hat{A}_t\Big) \right]
@@ -26,7 +26,7 @@ When the advantage is negative ($`\hat{A}_t \lt 0`$) and the importance ratio is
 
 In large-scale asynchronous, off-policy, or stale-rollout RL—including modern distributed LLM RLVR and GRPO training—this unbounded regime can cause destructive gradient spikes and training instability.
 
-**Dual-Clip PPO** (Ye et al., AAAI 2020, Eq. 5) introduces a second clipping lower bound $`\max(L^{\text{CLIP}}_t(\theta),\, c\,\hat{A}_t)`$ (with $`c \gt 1`$, typically $`c = 3.0`$) for $`\hat{A}_t \lt 0`$, bounding negative-advantage updates while keeping the $`\hat{A}_t \ge 0`$ branch identical to original PPO. This second lower bound is absent from the original PPO-Clip paper (Schulman et al., 2017), which only clips the probability ratio into $`[1-\epsilon,\, 1+\epsilon]`$ and leaves the $`\hat{A}_t \lt 0,\, r_t(\theta) \gt 1+\epsilon`$ tail unbounded below.
+**Dual-Clip PPO** (Ye et al., AAAI 2020, Eq. 5) extends standard PPO-Clip by adding a lower bound $`c \cdot \hat{A}_t`$ (with $`c \gt 1`$, typically $`c = 3.0`$) whenever $`\hat{A}_t \lt 0`$, preventing excessively large policy updates while preserving standard PPO behavior elsewhere.
 
 ## Mathematical Formulation
 
