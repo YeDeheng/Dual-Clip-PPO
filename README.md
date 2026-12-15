@@ -6,6 +6,8 @@
 
 Official lightweight reference implementation and ecosystem index for **Dual-Clip PPO**, introduced in [*Mastering Complex Control in MOBA Games with Deep Reinforcement Learning*](https://arxiv.org/abs/1912.09729) (Ye et al., AAAI 2020).
 
+The original AAAI 2020 system ran on a closed-source MOBA game environment and internal training infrastructure, so its codebase could not be open-sourced at publication time. Today, the negative-advantage lower bound (`c = 3`) is widely reused in open-source LLM RL frameworks such as `veRL` and in GRPO/DAPO pipelines, though its original source and exact formulation are not always easy to trace. This standalone repository was published in 2026 by the original author to provide a minimal PyTorch reference implementation, a cross-framework parameter mapping, and standard citation details.
+
 ## Overview
 
 In standard Proximal Policy Optimization (PPO-Clip), the clipped surrogate objective is:
