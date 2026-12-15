@@ -10,7 +10,7 @@ The original AAAI 2020 system ran on a closed-source MOBA game environment and i
 
 ## Overview
 
-In standard Proximal Policy Optimization (PPO-Clip), the clipped surrogate objective is:
+In original Proximal Policy Optimization (PPO-Clip; [Schulman et al., 2017](https://arxiv.org/abs/1707.06347)), the clipped surrogate objective is:
 
 ```math
 L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\Big(r_t(\theta)\hat{A}_t,\; \mathrm{clip}\big(r_t(\theta),\, 1-\epsilon_{\text{low}},\, 1+\epsilon_{\text{high}}\big)\hat{A}_t\Big) \right]
@@ -26,7 +26,7 @@ When the advantage is negative ($`\hat{A}_t \lt 0`$) and the importance ratio is
 
 In large-scale asynchronous, off-policy, or stale-rollout RL—including modern distributed LLM RLVR and GRPO training—this unbounded regime can cause destructive gradient spikes and training instability.
 
-**Dual-Clip PPO** adds a lower bound $`c \cdot \hat{A}_t`$ (with $`c \gt 1`$, typically $`c = 3.0`$) whenever $`\hat{A}_t \lt 0`$, preventing excessively large policy updates while preserving standard PPO behavior elsewhere.
+**Dual-Clip PPO** (Ye et al., AAAI 2020, Eq. 5) introduces a second clipping lower bound $`\max(L^{\text{CLIP}}_t(\theta),\, c\,\hat{A}_t)`$ (with $`c \gt 1`$, typically $`c = 3.0`$) for $`\hat{A}_t \lt 0`$, bounding negative-advantage updates while keeping the $`\hat{A}_t \ge 0`$ branch identical to original PPO. This second lower bound is absent from the original PPO-Clip paper (Schulman et al., 2017), which only clips the probability ratio into $`[1-\epsilon,\, 1+\epsilon]`$ and leaves the $`\hat{A}_t \lt 0,\, r_t(\theta) \gt 1+\epsilon`$ tail unbounded below.
 
 ## Mathematical Formulation
 
