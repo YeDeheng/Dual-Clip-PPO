@@ -6,7 +6,7 @@
 
 Official lightweight reference implementation and ecosystem index for **Dual-Clip PPO**, introduced in [*Mastering Complex Control in MOBA Games with Deep Reinforcement Learning*](https://arxiv.org/abs/1912.09729) (Ye et al., AAAI 2020).
 
-Dual-Clip PPO was originally introduced for large-scale asynchronous RL, where the original HoK game environment and training stack were proprietary. As its negative-advantage lower bound (`c = 3`) has recently become standard across open-source LLM RL frameworks (such as `veRL`'s `clip_ratio_c`) and GRPO/DAPO pipelines, this repository provides a clean standalone PyTorch reference implementation, a mapping to modern LLM RL codebases, and the canonical citation.
+Dual-Clip PPO was originally introduced for large-scale asynchronous RL, where the original Honor of Kings game environment and training stack were proprietary. As its negative-advantage lower bound has recently become standard across open-source LLM RL frameworks (such as `veRL`) and GRPO/DAPO pipelines, this repository provides a clean standalone PyTorch reference implementation, a mapping to modern LLM RL codebases, and the canonical citation.
 
 ## Overview
 
