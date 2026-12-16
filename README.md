@@ -28,6 +28,8 @@ In large-scale asynchronous, off-policy, or stale-rollout RL—including modern 
 
 **Dual-Clip PPO** (Ye et al., AAAI 2020, Eq. 5) extends standard PPO-Clip by adding a lower bound $`c \cdot \hat{A}_t`$ (with $`c \gt 1`$, typically $`c = 3.0`$) whenever $`\hat{A}_t \lt 0`$, preventing excessively large policy updates while preserving standard PPO behavior elsewhere.
 
+Dual-Clip PPO was further validated at larger scale in full 5v5 MOBA games, with large-scale ablation studies reported in [*Towards Playing Full MOBA Games with Deep Reinforcement Learning*](https://arxiv.org/abs/2011.12692) (Ye et al., NeurIPS 2020).
+
 ## Mathematical Formulation
 
 ```math
@@ -99,6 +101,19 @@ If you use Dual-Clip PPO in your research or framework, please cite:
   year      = {2020},
   doi       = {10.1609/aaai.v34i04.6144},
   url       = {https://arxiv.org/abs/1912.09729}
+}
+```
+
+For the NeurIPS 2020 follow-up work evaluating Dual-Clip PPO in full 5v5 MOBA games:
+
+```bibtex
+@inproceedings{ye2020towards,
+  title={Towards Playing Full {MOBA} Games with Deep Reinforcement Learning},
+  author={Ye, Deheng and Chen, Guibin and Zhang, Wen and others},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={33},
+  pages={621--632},
+  year={2020}
 }
 ```
 
